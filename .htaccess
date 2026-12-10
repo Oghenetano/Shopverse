@@ -1,0 +1,33 @@
+# ShopVerse root .htaccess
+Options -Indexes
+# Live site in root:      ErrorDocument 404 /404.php
+# Local (XAMPP subfolder): ErrorDocument 404 /shopverse/404.php
+ErrorDocument 404 /shopverse/404.php
+
+# --- Force HTTPS on live hosting (uncomment after SSL is installed) ---
+# RewriteEngine On
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Basic hardening ---
+# Blocks database dumps, docs, logs (incl. error_log.txt), env/ini files from the web
+<FilesMatch "(\.(sql|md|log|txt|env|ini)|^error_log)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# --- Cache static assets ---
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png  "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType text/css   "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
